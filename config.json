@@ -1,0 +1,270 @@
+{
+  "DATABASE": {
+    "DSN": "postgresql+asyncpg://aj:simple@localhost:5432/kickass_project"
+  },
+  "HTTP": {
+    "USER_AGENT": "DefinitiveRSS/1.0 (+https://definitive.co.nz; aj@definitive.co.nz)",
+    "FROM_EMAIL": "aj@definitive.co.nz",
+    "REFERER": "https://definitive.co.nz",
+    "TIMEOUT_SEC": 30,
+    "PER_ITEM_TIMEOUT_SEC": 120,
+    "RETRIES": 5,
+    "BACKOFF_MS": 1000,
+    "USE_HEAD_PROBE": true,
+    "USE_RANGE_PROBE": true,
+    "POOL_CONNECTIONS": 100,
+    "POOL_MAXSIZE": 100,
+    "HOST_OVERRIDES": {
+      "WWW.SEC.GOV": {
+        "USER_AGENT": "DefinitiveRSS/1.0 (+https://definitive.co.nz; aj@definitive.co.nz)",
+        "FROM_EMAIL": "aj@definitive.co.nz",
+        "REFERER": ""
+      },
+      "WWW.PRNEWSWIRE.COM": {
+        "USER_AGENT": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "FROM_EMAIL": "",
+        "REFERER": "https://www.prnewswire.com"
+      },
+      "WWW.CPSC.GOV": {
+        "USER_AGENT": "DefinitiveRSS/1.0 (+https://definitive.co.nz; aj@definitive.co.nz)",
+        "FROM_EMAIL": "aj@definitive.co.nz",
+        "REFERER": ""
+      }
+    }
+  },
+  "DOMAIN_RATE_LIMITING": {
+    "GLOBAL": {
+      "CONCURRENT_REQUESTS": 10,
+      "INTER_REQUEST_DELAY": [0.0, 1.0]
+    },
+    "WWW.SEC.GOV": {
+      "CONCURRENT_REQUESTS": 4,
+      "INTER_REQUEST_DELAY": [0.5, 3.5]
+    }
+  },
+  "ERROR_HANDLING_BACKOFF": {
+    "RETRY_ON_429": true,
+    "RETRY_ON_5XX": true,
+    "MAX_RETRIES": 3
+  },
+  "EXTRACT": {
+      "QUOTES": {
+          "WORD_SPAN_DISTANCE": 30
+      }
+  },
+  "FEEDS": {
+    "URLS": [
+      "https://www.sec.gov/news/pressreleases.rss",
+      "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&owner=exclude&count=100&output=atom",
+      "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "https://www.globenewswire.com/AtomFeed/",
+      "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+      "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml",
+      "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/biologics/rss.xml",
+      "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml",
+      "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/fda-outbreaks/rss.xml",
+      "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/tainted-dietary-supplements/rss.xml",
+      "https://www.ftc.gov/feeds/press-release.xml",
+      "https://www.ftc.gov/feeds/press-release-competition.xml",
+      "https://www.ftc.gov/feeds/press-release-consumer-protection.xml",
+      "https://www.ftc.gov/feeds/hsr-early-termination-notices.xml",
+      "https://www.justice.gov/news/rss?type%5B1%5D=press_release&type%5B2%5D=speech&field_component=376&search_api_language=en&show_public_archived=0&require_all=0",
+      "https://www.cpsc.gov/Newsroom/CPSC-RSS-Feed/Recalls-RSS",
+      "https://www.cpsc.gov/Newsroom/CPSC-RSS-Feed/News-RSS"
+    ]
+  },
+  "FILTERING": {
+    "MAX_AGE_HOURS": 100,
+    "MAX_RAW_PAGE_SIZE": 10485760,
+    "IGNORE_PATHS": [
+      "www.fda.gov/vaccines-blood-biologics",
+      "www.fda.gov/fda-meetings-conferences-and-workshops",
+      "www.fda.gov/safety-communications",
+      "www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations",
+      "www.fda.gov/industry",
+      "www.fda.gov/regulatory-information",
+      "www.fda.gov/food/outbreaks-foodborne-illness",
+      "WWW.FDA.GOV/science-research",
+      "www.fda.gov/regulatory-information/selected-amendments-fdc-act",
+      "www.fda.gov/about-fda",
+      "www.cpsc.gov/es",
+      "www.cpsc.gov/zh-CN",
+      "www.cpsc.gov/vi-VN",
+      "www.justice.gov/opa/gallery"
+    ]
+  },
+  "URL_STRUCTURE": {
+    "WWW.SEC.GOV": [
+      {
+        "PATH": ["/newsroom/press-releases"],
+        "IS_LEAF_PAGE": true,
+        "CONTENT_HTML_CLASS": "node-details-layout__main-region__content"
+      },
+      {
+        "PATH": ["/Archives/edgar/data"],
+        "IS_LEAF_PAGE": false,
+        "CLASS_WITH_LINKS": "tableFile",
+        "CORRECT_LINK_REGEX": [
+          "xbrl.xml",
+          "^\\d{10}-\\d{2}-\\d{6}\\.txt$"
+        ],
+        "ARTICLE_CLASS": ""
+      }
+    ],
+    "WWW.PRNEWSWIRE.COM": [
+      {
+        "PATH": ["/news-releases"],
+        "IS_LEAF_PAGE": true
+      }
+    ],
+    "WWW.GLOBENEWSWIRE.COM": [
+      {
+        "PATH": ["/news-release"],
+        "IS_LEAF_PAGE": true,
+        "CONTENT_HTML_CLASS": "<div class=\"main-body-container article-body \" id=\"main-body-container\" itemprop=\"articleBody\">"
+      }
+    ],
+    "WWW.FTC.GOV": [
+      {
+        "PATH": [
+          "/news-events/news/press-releases",
+          "/legal-library/browse/early-termination-notices"
+        ],
+        "IS_LEAF_PAGE": true
+      }
+    ],
+    "WWW.FDA.GOV": [
+      {
+        "PATH": [
+          "/safety/recalls-market-withdrawals-safety-alerts",
+          "/news-events/press-announcements",
+          "/medical-devices/safety-communications",
+          "/medical-devices/medical-device-recalls-and-early-a",
+          "/consumers/health-fraud-scams",
+          "/science-research"
+        ],
+        "IS_LEAF_PAGE": true
+      },
+      {
+        "PATH": ["/regulatory-information"],
+        "IS_LEAF_PAGE": false
+      }
+    ],
+    "WWW.CPSC.GOV": [
+      {
+        "PATH": [
+          "/Newsroom/News-Releases/",
+          "/Recalls"
+        ],
+        "IS_LEAF_PAGE": true
+      }
+    ],
+    "WWW.JUSTICE.GOV": [
+      {
+        "PATH": ["/opa/pr"],
+        "IS_LEAF_PAGE": true
+      }
+    ]
+  },
+  "SCRAPING_INFO": {
+    "WWW.FDA.GOV": [
+      {
+        "PATH": [
+          "/news-events/press-announcements",
+          "/safety/recalls-market-withdrawals-safety-alerts"
+        ],
+        "PIPELINE": {
+          "SELECT": [
+            {"TAG": "div", "ATTR": {"role": "main"}}
+          ]
+        },
+        "PARSER": "html.parser"
+      }
+    ],
+    "WWW.FTC.GOV": [
+      {
+        "PATH": ["/legal-library/browse/early-termination-notices"],
+        "PIPELINE": {
+          "SELECT": [
+            {"TAG": "div", "CLASS": "block-system-main-block"}
+          ]
+        },
+        "PARSER": "html.parser"
+      },
+      {
+        "PATH": ["/news-events/news/press-releases"],
+        "PIPELINE": {
+          "SELECT": [
+            {"TAG": "div", "ATTR": {"id": "content"}}
+          ]
+        },
+        "PARSER": "html.parser"
+      }
+    ],
+    "WWW.GLOBENEWSWIRE.COM": [
+      {
+        "PATH": ["/news-release"],
+        "PIPELINE": {
+          "SELECT": [
+            {"TAG": "div", "ATTR": {"id": "main-body-container"}}
+          ]
+        },
+        "PARSER": "html.parser"
+      }
+    ],
+    "WWW.JUSTICE.GOV": [
+      {
+        "PATH": ["/opa/pr"],
+        "PIPELINE": {
+          "SELECT": [
+            {"TAG": "div", "CLASS": "node-press-release"}
+          ]
+        },
+        "PARSER": "html.parser"
+      }
+    ],
+    "WWW.PRNEWSWIRE.COM": [
+      {
+        "PATH": ["/news-releases"],
+        "PIPELINE": {
+          "SELECT": [
+            {"TAG": "section", "CLASS": "release-body"}
+          ]
+        },
+        "PARSER": "html.parser"
+      }
+    ],
+    "WWW.SEC.GOV": [
+      {
+        "PATH": ["/ARCHIVES/EDGAR/DATA"],
+        "PIPELINE": {
+          "SELECT": [
+            {"TAG": "document"}
+          ],
+          "FILTER": [
+            {
+              "TYPE": "TEXT_EQUALS",
+              "TAG": "type",
+              "ALLOWED": [
+                "8-K", "10-K", "10-Q", "S-1", "S-3",
+                "F-1", "F-3", "424B", "DEF 14A",
+                "Form 4", "13D", "13G"
+              ]
+            }
+          ],
+          "EXTRACT": {"TAG": "text"}
+        },
+        "PARSER": "lxml-xml"
+      },
+      {
+        "PATH": ["/newsroom/press-releases"],
+        "PIPELINE": {
+          "SELECT": [
+            {"TAG": "div", "CLASS": "node-details-layout__main-region__content"}
+          ]
+        },
+        "PARSER": "html.parser"
+      }
+    ]
+  }
+}
